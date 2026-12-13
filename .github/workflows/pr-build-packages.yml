@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - 'dev/**'
   workflow_dispatch:
     inputs:
       run-template-tests:
