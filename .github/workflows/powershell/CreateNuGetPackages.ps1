@@ -57,6 +57,29 @@ function Get-RepositoryRoot {
 # Get the repository root directory
 $CurrentDir = Get-RepositoryRoot -StartPath $ScriptDir
 
+# Stops the site started with "dotnet run", and the site process itself.
+# On Windows stopping "dotnet run" is enough. On macOS and Linux the site is a
+# child process that lives on, keeps its port and holds Umbraco's MainDom lock
+# file, which then breaks the template pack further down.
+function Stop-UmbracoSiteProcesses {
+    param($RunProcess)
+
+    if ($RunProcess -and !$RunProcess.HasExited) {
+        Write-Host "Stopping Umbraco process with ID: $($RunProcess.Id)"
+        Stop-Process -Id $RunProcess.Id -Force -ErrorAction SilentlyContinue
+    }
+
+    foreach ($attempt in 1..10) {
+        $siteProcesses = @(Get-Process | Where-Object { $_.Path -like "*$CurrentDir*" -and $_.Id -ne $PID })
+        if ($siteProcesses.Count -eq 0) { return }
+        foreach ($proc in $siteProcesses) {
+            Write-Host "Stopping site process: $($proc.ProcessName) (PID: $($proc.Id))"
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+        }
+        Start-Sleep -Seconds 1
+    }
+}
+
 # Get current process ID
 $currentPid = $PID
 
@@ -221,10 +244,7 @@ while ($retryCount -lt $maxRetries) {
 # Check if Umbraco started successfully
 if (-not $umbracoStarted) {
     Write-Host "ERROR: Umbraco failed to start after $maxRetries attempts." -ForegroundColor Red
-    if ($umbracoProcess -and !$umbracoProcess.HasExited) {
-        Write-Host "Stopping Umbraco process with ID: $($umbracoProcess.Id)"
-        Stop-Process -Id $umbracoProcess.Id -Force
-    }
+    Stop-UmbracoSiteProcesses -RunProcess $umbracoProcess
     exit 1
 }
 
@@ -311,25 +331,19 @@ try {
 catch {
     Write-Host "An error occurred during package download: $($_.Exception.Message)" -ForegroundColor Red
 
-    if ($umbracoProcess -and !$umbracoProcess.HasExited) {
-        Write-Host "Stopping Umbraco process with ID: $($umbracoProcess.Id)"
-        Stop-Process -Id $umbracoProcess.Id -Force
-    }
+    Stop-UmbracoSiteProcesses -RunProcess $umbracoProcess
 
     exit 1
 }
 
 
-if ($umbracoProcess -and !$umbracoProcess.HasExited) {
-    Write-Host "Stopping Umbraco process with ID: $($umbracoProcess.Id)"
-    Stop-Process -Id $umbracoProcess.Id -Force
-}
+Stop-UmbracoSiteProcesses -RunProcess $umbracoProcess
 
 # update the Version and PackageVersion in all .csproj files except Clean.Blog.csproj and Clean.Models.csproj
 
 $excludedFiles = @("Clean.Blog.csproj", "Clean.Models.csproj")
 $csprojFiles = Get-ChildItem -Path $CurrentDir -Recurse -Filter *.csproj | Where-Object {
-    $_.FullName -notmatch "\\bin\\" -and ($excludedFiles -notcontains $_.Name)
+    $_.FullName -notmatch "[\\/]bin[\\/]" -and ($excludedFiles -notcontains $_.Name)
 }
 
 $updatedFiles = @()
@@ -458,7 +472,7 @@ if ($updatedFiles.Count -gt 0) {
 
 Write-Host "`nCleaning all bin folders..."
 $binFolders = Get-ChildItem -Path $CurrentDir -Recurse -Directory | Where-Object {
-    $_.Name -eq "bin" -and $_.FullName -notmatch "\\.vs\\"
+    $_.Name -eq "bin" -and $_.FullName -notmatch "[\\/]\.vs[\\/]"
 }
 foreach ($bin in $binFolders) {
     Write-Host "Emptying: $($bin.FullName)"
@@ -494,8 +508,8 @@ foreach ($line in $allSourcesOutput) {
         $sourceUrls += $url
         Write-Host "  Found source: $url" -ForegroundColor Cyan
     }
-    elseif ($line -match '^\s+([A-Za-z]:\\.+)$') {
-        # Windows absolute path (e.g., D:\path\to\folder or C:\Program Files\dotnet)
+    elseif ($line -match '^\s+([A-Za-z]:\\.+|/.+)$') {
+        # An absolute path: Windows (D:\path\to\folder) or macOS and Linux (/path/to/folder)
         $path = $matches[1].Trim()
         $sourceUrls += $path
         Write-Host "  Found source: $path" -ForegroundColor Cyan
@@ -523,15 +537,15 @@ try {
     # Order: Clean.Core -> Clean.Headless -> Clean
 
     $cleanCorePath = Get-ChildItem -Path $CurrentDir -Recurse -Filter "Clean.Core.csproj" -File | Where-Object {
-        $_.FullName -notmatch "\\bin\\" -and $_.FullName -notmatch "\\obj\\"
+        $_.FullName -notmatch "[\\/]bin[\\/]" -and $_.FullName -notmatch "[\\/]obj[\\/]"
     } | Select-Object -First 1
 
     $cleanHeadlessPath = Get-ChildItem -Path $CurrentDir -Recurse -Filter "Clean.Headless.csproj" -File | Where-Object {
-        $_.FullName -notmatch "\\bin\\" -and $_.FullName -notmatch "\\obj\\"
+        $_.FullName -notmatch "[\\/]bin[\\/]" -and $_.FullName -notmatch "[\\/]obj[\\/]"
     } | Select-Object -First 1
 
     $cleanPath = Get-ChildItem -Path $CurrentDir -Recurse -Filter "Clean.csproj" -File | Where-Object {
-        $_.FullName -notmatch "\\bin\\" -and $_.FullName -notmatch "\\obj\\" -and $_.Name -eq "Clean.csproj"
+        $_.FullName -notmatch "[\\/]bin[\\/]" -and $_.FullName -notmatch "[\\/]obj[\\/]" -and $_.Name -eq "Clean.csproj"
     } | Select-Object -First 1
 
     # Step 1: Build and pack Clean.Core
@@ -560,7 +574,7 @@ try {
 
             # Copy to nuget destination immediately
             $corePackage = Get-ChildItem -Path (Split-Path $cleanCorePath.FullName) -Recurse -Filter "Clean.Core.$Version.nupkg" | Where-Object {
-                $_.FullName -match "\\Release\\"
+                $_.FullName -match "[\\/]Release[\\/]"
             } | Select-Object -First 1
 
             if ($corePackage) {
@@ -596,7 +610,7 @@ try {
 
             # Copy to nuget destination immediately
             $headlessPackage = Get-ChildItem -Path (Split-Path $cleanHeadlessPath.FullName) -Recurse -Filter "Clean.Headless.$Version.nupkg" | Where-Object {
-                $_.FullName -match "\\Release\\"
+                $_.FullName -match "[\\/]Release[\\/]"
             } | Select-Object -First 1
 
             if ($headlessPackage) {
@@ -662,7 +676,7 @@ finally {
 }
 
 $releasePackages = Get-ChildItem -Path $CurrentDir -Recurse -Filter *.nupkg | Where-Object {
-    $_.FullName -match "\\Release\\" -and $_.Name -like "*$Version*.nupkg"
+    $_.FullName -match "[\\/]Release[\\/]" -and $_.Name -like "*$Version*.nupkg"
 }
 
 if ($releasePackages.Count -gt 0) {

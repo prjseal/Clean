@@ -10,7 +10,11 @@ on:
 
 jobs:
   cleanup-packages:
-    runs-on: ubuntu-latest
+    # Runs on the owner's Mac, a self-hosted runner registered for this
+    # repository. Only workflows that run this repository's own code may use
+    # it: this is a public repository, so the pull request workflows stay on
+    # GitHub's runners.
+    runs-on: [self-hosted, macOS]
     permissions:
       packages: write
 

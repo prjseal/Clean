@@ -1,15 +1,13 @@
 name: PR - Build NuGet Packages
 
+# Uses pull_request, not pull_request_target: GitHub blocks pull_request_target
+# on public repositories by default. A pull request from a fork gets a
+# read-only token and no secrets, so the two steps that write (publishing to
+# GitHub Packages and the screenshot comment) are skipped for forks.
 on:
-  # pull_request_target always runs the copy of this workflow on the default branch (main),
-  # which can't build other major versions. PRs into dev/ branches use pull_request, which runs
-  # the PR's own copy of the workflow. Fork PRs into dev/ get a read-only token, so they can't
-  # publish packages or comment.
-  pull_request_target:
-    branches:
-      - main
   pull_request:
     branches:
+      - main
       - 'dev/**'
   workflow_dispatch:
     inputs:
@@ -30,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        # Pinned to v6: this runs on pull_request_target, and v7 refuses to check out fork PR heads
+        # Pinned to v6 since this ran on pull_request_target (v7 refused to check out fork PR heads there)
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -77,6 +75,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Publish to GitHub Packages
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -110,7 +109,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Post first screenshot as PR comment
-        if: always() && github.event_name != 'workflow_dispatch'
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

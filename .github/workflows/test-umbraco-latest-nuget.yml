@@ -34,7 +34,11 @@ on:
 jobs:
   test-latest-packages:
     if: github.repository == 'prjseal/Clean'
-    runs-on: windows-latest
+    # Runs on the owner's Mac, a self-hosted runner registered for this
+    # repository. Only workflows that run this repository's own code may use
+    # it: this is a public repository, so the pull request workflows stay on
+    # GitHub's runners.
+    runs-on: [self-hosted, macOS]
     permissions:
       contents: read
       packages: read
@@ -95,3 +99,13 @@ jobs:
           name: umbraco-latest-nuget-screenshots-${{ steps.test-packages.outputs.umbraco_version }}-clean-${{ steps.test-packages.outputs.clean_version }}
           path: test-latest/screenshots/*.png
           if-no-files-found: warn
+
+      # The Mac is not thrown away after the job, so nothing may be left running.
+      - name: Stop any site left running
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process | Where-Object { $_.Path -like "${{ github.workspace }}*" -and $_.Id -ne $PID } | ForEach-Object {
+            Write-Host "Stopping $($_.ProcessName) (PID: $($_.Id))"
+            Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue
+          }

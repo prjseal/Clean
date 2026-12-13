@@ -130,14 +130,9 @@ The workflow triggers automatically on:
 - **Pull Request updated** (new commits pushed)
 - **Pull Request synchronized** (rebased or updated)
 
-PRs into `main` use the `pull_request_target` event. GitHub always runs `pull_request_target` workflows
-from the default branch (`main`), whatever branch the PR targets. `main`'s copy can't build other
-major versions, such as Clean 19 on .NET 11.
+It uses the `pull_request` trigger for pull requests into `main` and into `dev/` branches, so each runs its own branch's copy of the workflow. GitHub blocks `pull_request_target` on public repositories by default.
 
-PRs into `dev/` branches therefore use the `pull_request` event, which runs the PR's own copy of the
-workflow. For PRs from branches in this repository, the build works exactly as it does for `main`. For
-PRs from forks, GitHub gives the workflow a read-only token and no secrets, so publishing to GitHub
-Packages and posting the screenshot comment fail.
+**Pull requests from forks** get a read-only token and no secrets. The build and the package installation test still run, because the test installs the packages built in the same job. Two steps are skipped for forks: publishing to GitHub Packages and the screenshot comment on the pull request. The screenshots are still uploaded as an artifact.
 
 ## What It Does
 

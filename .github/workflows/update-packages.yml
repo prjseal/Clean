@@ -30,7 +30,11 @@ env:
 
 jobs:
   update-packages:
-    runs-on: windows-latest
+    # Runs on the owner's Mac, a self-hosted runner registered for this
+    # repository. Only workflows that run this repository's own code may use
+    # it: this is a public repository, so the pull request workflows stay on
+    # GitHub's runners.
+    runs-on: [self-hosted, macOS]
     if: github.repository == 'prjseal/Clean'
     steps:
       - name: Checkout repository
@@ -49,9 +53,8 @@ jobs:
         run: |
           ./.github/workflows/powershell/Configure-CustomNuGetSourcesFromInput.ps1 -SourcesInput '${{ github.event.inputs.nugetSources }}'
 
-      - name: Install GitHub CLI
-        run: |
-          choco install gh -y
+      - name: Check the GitHub CLI is installed
+        run: gh --version
 
       - name: Update README with latest Umbraco versions
         id: update-readme
@@ -169,3 +172,13 @@ jobs:
           ./.github/workflows/powershell/Show-PullRequestSkippedSummary.ps1 `
             -ExistingPrNumber "${{ steps.check-existing-pr.outputs.existing_pr_number }}" `
             -Repository "${{ github.repository }}"
+
+      # The Mac is not thrown away after the job, so nothing may be left running.
+      - name: Stop any site left running
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process | Where-Object { $_.Path -like "${{ github.workspace }}*" -and $_.Id -ne $PID } | ForEach-Object {
+            Write-Host "Stopping $($_.ProcessName) (PID: $($_.Id))"
+            Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue
+          }

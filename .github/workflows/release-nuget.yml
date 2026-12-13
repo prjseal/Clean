@@ -7,7 +7,11 @@ on:
 jobs:
   publish-release:
     if: github.repository == 'prjseal/Clean'
-    runs-on: windows-latest
+    # Runs on the owner's Mac, a self-hosted runner registered for this
+    # repository. Only workflows that run this repository's own code may use
+    # it: this is a public repository, so the pull request workflows stay on
+    # GitHub's runners.
+    runs-on: [self-hosted, macOS]
     permissions:
       contents: write       # Allow pushing branches and uploading release assets
       pull-requests: write  # Allow creating pull requests
@@ -92,3 +96,13 @@ jobs:
         shell: pwsh
         run: |
           ./.github/workflows/powershell/Show-ReleaseSummary.ps1 -Version "${{ steps.version.outputs.version }}" -ReleaseTag "${{ github.event.release.tag_name }}" -IsPrerelease "${{ steps.version.outputs.is_prerelease }}" -ReleaseUrl "${{ github.event.release.html_url }}"
+
+      # The Mac is not thrown away after the job, so nothing may be left running.
+      - name: Stop any site left running
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process | Where-Object { $_.Path -like "${{ github.workspace }}*" -and $_.Id -ne $PID } | ForEach-Object {
+            Write-Host "Stopping $($_.ProcessName) (PID: $($_.Id))"
+            Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue
+          }
