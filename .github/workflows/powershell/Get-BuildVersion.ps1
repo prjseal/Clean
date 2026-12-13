@@ -118,7 +118,7 @@ catch {
     foreach ($fileName in $csprojFilesToTry) {
         Write-Host "Checking $fileName..."
         $csprojPath = Get-ChildItem -Path $WorkspacePath -Recurse -Filter $fileName -File |
-        Where-Object { $_.FullName -notmatch "\\bin\\" -and $_.FullName -notmatch "\\obj\\" } |
+        Where-Object { $_.FullName -notmatch "[\\/]bin[\\/]" -and $_.FullName -notmatch "[\\/]obj[\\/]" } |
         Select-Object -First 1
 
         if ($csprojPath) {
