@@ -273,7 +273,7 @@ nugetSources: https://www.myget.org/F/umbraco-dev/api/v3/index.json
 
 ### Environment
 
-- **OS**: Windows (windows-latest)
+- **OS**: macOS, on the self-hosted runner registered for this repository (`runs-on: [self-hosted, macOS]`)
 - **.NET Version**: 10.0.x
 - **Tools**: GitHub CLI (gh)
 

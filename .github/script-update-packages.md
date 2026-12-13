@@ -786,7 +786,7 @@ The outputs are used by later steps to:
 
 ### Environment
 
-- **OS**: Windows (windows-latest)
+- **OS**: macOS, on the self-hosted runner registered for this repository (`runs-on: [self-hosted, macOS]`)
 - **.NET Version**: 10.0.x
 - **PowerShell**: PowerShell Core (pwsh)
 - **GitHub CLI**: Latest (via Chocolatey)
