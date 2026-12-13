@@ -60,13 +60,13 @@ dotnet CLI template for creating new projects. Use `dotnet new umbraco-starter-c
 
 ## Umbraco 19 (STS)
 
-> **🧪 Pre-release**: Clean 19 is a release candidate and runs on Umbraco 19.0.0-rc1. Use it to try out Umbraco 19, not for production sites. Clean for Umbraco 19 needs the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0).
+> **🧪 Pre-release**: Clean 19 is a release candidate and runs on Umbraco 19.0.0. Use it to try out Umbraco 19, not for production sites. Clean for Umbraco 19 needs the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0).
 
 ### NuGet Package Method
 
 ```powershell
 # Ensure we have the version specific Umbraco templates
-dotnet new install Umbraco.Templates::19.0.0-rc1 --force
+dotnet new install Umbraco.Templates::19.0.0 --force
 
 # Create solution/project
 dotnet new sln --name "MySolution"
