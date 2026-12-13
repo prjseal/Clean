@@ -8,7 +8,7 @@
 
 A modern, clean, and fully-featured starter kit for Umbraco CMS that provides a ready-to-use blog theme with headless/API capabilities. Built with Bootstrap and designed to get you up and running quickly with Umbraco 19.
 
-Clean targets **Umbraco 19 (STS)**, currently a release candidate. From version 19, the Clean major version matches the Umbraco major version. For complete version mapping for previous versions, see the [Versioning and Releases](https://github.com/prjseal/Clean/blob/main/.github/workflow-versioning-releases.md#version-mapping) documentation.
+Clean targets **Umbraco 19 (STS)**. From version 19, the Clean major version matches the Umbraco major version. For complete version mapping for previous versions, see the [Versioning and Releases](https://github.com/prjseal/Clean/blob/main/.github/workflow-versioning-releases.md#version-mapping) documentation.
 
 For detailed information about the package architecture and the different NuGet packages, see the [Package Architecture](https://github.com/prjseal/Clean/blob/main/.github/clean-packages.md) documentation.
 
@@ -37,7 +37,7 @@ Download and install the latest [.NET 11 SDK](https://dotnet.microsoft.com/en-us
 
 ## Umbraco 19 (STS)
 
-> **🧪 Pre-release**: Clean 19 is a release candidate and runs on Umbraco 19.0.0. Use it to try out Umbraco 19, not for production sites. Clean for Umbraco 19 needs the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0).
+> Clean 19 runs on Umbraco 19.0.0 and needs the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0).
 
 ### NuGet Package Method
 

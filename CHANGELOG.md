@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [19.0.0] - 2026-12-13
+
+The first full release of Clean for Umbraco 19. It follows the 19.0.0 release candidates below.
+
 ### Changed
 - Updated to the Umbraco 19.0.0 release and uSync 19.0.1. The Models Builder models were regenerated, which only changed their version stamps.
 - `Clean.Headless` pins `System.Security.Cryptography.Xml` 11.0.1 (was 11.0.0).
