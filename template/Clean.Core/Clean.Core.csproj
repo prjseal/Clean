@@ -21,7 +21,11 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms.Web.Website" Version="19.0.0-rc2" />
+    <PackageReference Include="Umbraco.Cms.Web.Website" Version="19.0.0" />
+    <!-- Pin a patched version of a vulnerable transitive dependency of Umbraco.Cms.Web.Website 19.0.0
+         (via OpenIddict.Abstractions 7.7.2 > Microsoft.IdentityModel.Tokens 8.19.2 > Microsoft.Bcl.Cryptography 10.0.2).
+         Remove once Umbraco ships a build that references a fixed version. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../images/logo.png" Pack="true" PackPath="\" />

@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Changed
+- Updated to the Umbraco 19.0.0 release and uSync 19.0.1. The Models Builder models were regenerated, which only changed their version stamps.
+- `Clean.Headless` pins `System.Security.Cryptography.Xml` 11.0.1 (was 11.0.0).
+
+### Security
+- `Clean`, `Clean.Core`, `Clean.Headless` and `Clean.Models` pin `Microsoft.Bcl.Cryptography` 11.0.1. Umbraco 19.0.0 brings in 10.0.2, which has a known high severity vulnerability (GHSA-jhxf-6qff-p2jg). Remove the pin once Umbraco references a fixed version.
+
 ## [19.0.0-rc04] - 2026-11-24
 
 ### Changed
