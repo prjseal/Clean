@@ -128,6 +128,10 @@ The workflow triggers automatically on:
 - **Pull Request updated** (new commits pushed)
 - **Pull Request synchronized** (rebased or updated)
 
+It uses the `pull_request` trigger. GitHub blocks `pull_request_target` on public repositories by default.
+
+**Pull requests from forks** get a read-only token and no secrets. The build and the package installation test still run, because the test installs the packages built in the same job. Two steps are skipped for forks: publishing to GitHub Packages and the screenshot comment on the pull request. The screenshots are still uploaded as an artifact.
+
 ## What It Does
 
 The PR workflow performs the following operations:
