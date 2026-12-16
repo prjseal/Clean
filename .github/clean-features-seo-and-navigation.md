@@ -179,7 +179,7 @@ After installing Clean, save one dictionary item in the Translation section, as 
 | Header | Value |
 |--------|-------|
 | `X-Frame-Options` | `SAMEORIGIN` |
-| `Content-Security-Policy` | A default policy that allows the site itself, jsDelivr, Font Awesome, Google Fonts and YouTube embeds. Configurable, see below |
+| `Content-Security-Policy` | A default policy that allows the site itself, jsDelivr, Font Awesome, Google Fonts and YouTube embeds (`www.youtube-nocookie.com` and `www.youtube.com`). Configurable, see below |
 | `X-Content-Type-Options` | `nosniff` |
 | `X-XSS-Protection` | `1; mode=block` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |

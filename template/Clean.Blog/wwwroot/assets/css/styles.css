@@ -11262,6 +11262,29 @@ header.masthead .site-heading .h1 {
     aspect-ratio: 1280 / 720;
 }
 
+    .youtube-player .youtube-player-button {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
+    /* Two rings, so the focus shows on light and dark thumbnails alike */
+    .youtube-player .youtube-player-button:focus-visible {
+        outline: 4px solid #fff;
+        outline-offset: -4px;
+    }
+    .youtube-player:has(.youtube-player-button:focus-visible) {
+        box-shadow: 0 0 0 4px #005E70;
+    }
+    .youtube-player .youtube-player-button:focus-visible .play,
+    .youtube-player .youtube-player-button:hover .play {
+        opacity: 0.8;
+    }
     .youtube-player .play {
         position: absolute;
         top: 50%;

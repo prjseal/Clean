@@ -10,6 +10,11 @@ The first full release of Clean for Umbraco 19. It follows the 19.0.0 release ca
 - Updated to the Umbraco 19.0.0 release and uSync 19.0.1. The Models Builder models were regenerated, which only changed their version stamps.
 - `Clean.Headless` pins `System.Security.Cryptography.Xml` 11.0.1 (was 11.0.0).
 - Front-end libraries: Bootstrap JS 5.3.9 (was 5.3.2), highlight.js 11.13.0 (was 11.8.0), and the Lora and Open Sans fonts 5.3.1 (were 5.2.8 and 5.2.7). The CDN links have new Subresource Integrity hashes.
+- Video Row: the server picks the largest thumbnail YouTube has for the video (`maxresdefault`, `sddefault` or `hqdefault`) and renders it in the page, so the browser loads one lazy-loaded image instead of trying each size in turn. The check is a HEAD request to `i.ytimg.com`, cached for a week, through the new `IYouTubeThumbnailService` in `Clean.Core`.
+- Video Row: the player loads from `www.youtube-nocookie.com`. `Clean.Blog`'s default Content Security Policy allows it in `frame-src`. **If your site sets its own policy, add `https://www.youtube-nocookie.com` to `frame-src`**, or videos will not play.
+
+### Fixed
+- Video Row: the thumbnail is a button, so the video can be played with the keyboard, and it shows a focus ring. The button and the player are named after the caption for screen readers. Sites whose views are older than this release keep working: `scripts.js` builds the button for the old markup.
 
 ### Security
 - `Clean`, `Clean.Core`, `Clean.Headless` and `Clean.Models` pin `Microsoft.Bcl.Cryptography` 11.0.1. Umbraco 19.0.0 brings in 10.0.2, which has a known high severity vulnerability (GHSA-jhxf-6qff-p2jg). Remove the pin once Umbraco references a fixed version.

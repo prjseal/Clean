@@ -1,6 +1,8 @@
 ﻿@inherits UmbracoViewPage<BlockListItem>
 @using Clean.Core.Helpers
+@using Clean.Core.Services
 @using Umbraco.Cms.Core.Models.Blocks
+@inject IYouTubeThumbnailService YouTubeThumbnailService
 
 @{
     var row = Model.Content as VideoRow;
@@ -15,11 +17,20 @@
     }
 
     var videoId = VideoUrlHelper.GetVideoId(row.VideoUrl);
+    var thumbnail = await YouTubeThumbnailService.GetThumbnailAsync(videoId);
+    if (thumbnail is null) { return; }
+
+    var videoTitle = string.IsNullOrWhiteSpace(row.Caption) ? "YouTube video" : row.Caption.Trim();
 }
 
 <div class="row clearfix @(spacingClasses)">
     <div class="col-md-12 column">
-        <div class="youtube-player" data-id="@videoId"></div>
+        <div class="youtube-player" data-id="@videoId" data-title="@videoTitle">
+            <button type="button" class="youtube-player-button" aria-label="Play video: @videoTitle">
+                <img src="@thumbnail.Url" width="@thumbnail.Width" height="@thumbnail.Height" alt="" loading="lazy" decoding="async" />
+                <span class="play" aria-hidden="true"></span>
+            </button>
+        </div>
         @if (!string.IsNullOrWhiteSpace(row.Caption))
         {
             <p class="caption video-caption">@row.Caption</p>

@@ -4,47 +4,61 @@
 * Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-clean-blog/blob/master/LICENSE)
 */
 
-function labnolIframe(e) {
-    var t = document.createElement("iframe");
-    t.setAttribute("src", "https://www.youtube.com/embed/" + e.dataset.id + "?autoplay=1&rel=0"),
-        t.setAttribute("frameborder", "0"),
-        t.setAttribute("allowfullscreen", "1"),
-        t.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"),
-        e.parentNode.replaceChild(t, e)
+// Video Row: the page shows the video's thumbnail as a button, and swaps in YouTube's player
+// only when it is pressed, so the page doesn't load YouTube until a visitor wants to watch.
+function playYouTubeVideo(player) {
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(player.dataset.id) + "?autoplay=1&rel=0";
+    iframe.title = player.dataset.title || "YouTube video player";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+    player.replaceChildren(iframe);
+    iframe.focus();
 }
+
+// Builds the thumbnail button for markup from views older than Clean 19.0.0, which render an
+// empty <div class="youtube-player" data-id="...">. Those views can't know which thumbnail sizes
+// YouTube has, so this tries the largest first and falls back a size at a time.
+function createYouTubeButton(player) {
+    var videoId = player.dataset.id;
+    var thumbSizes = ["maxresdefault", "sddefault", "hqdefault", "mqdefault", "default"];
+    var thumbIndex = 0;
+    var showNextSize = function (img) {
+        if (thumbIndex + 1 < thumbSizes.length) {
+            thumbIndex++;
+            img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/" + thumbSizes[thumbIndex] + ".jpg";
+        }
+    };
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "youtube-player-button";
+    button.setAttribute("aria-label", "Play video: " + (player.dataset.title || "YouTube video"));
+
+    var img = document.createElement("img");
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    // YouTube answers a missing size with an error, or with a 120px wide placeholder image.
+    img.onload = function () { if (this.naturalWidth <= 120) { showNextSize(this); } };
+    img.onerror = function () { showNextSize(this); };
+    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/" + thumbSizes[0] + ".jpg";
+
+    var play = document.createElement("span");
+    play.className = "play";
+    play.setAttribute("aria-hidden", "true");
+
+    button.append(img, play);
+    player.appendChild(button);
+    return button;
+}
+
 function initYouTubeVideos() {
-    for (var e = document.getElementsByClassName("youtube-player"), t = 0; t < e.length; t++) {
-        var i = e[t].dataset.id
-            , n = document.createElement("div");
-        n.setAttribute("data-id", i);
-        var o = document.createElement("img");
-        var thumbSizes = ["maxresdefault", "sddefault", "hqdefault", "mqdefault", "default"];
-        let thumbIndex = 0;
-        let videoId = i;
-        o.src = "//i.ytimg.com/vi/" + videoId + "/" + thumbSizes[0] + ".jpg";
-        o.alt = "YouTube Video Thumbnail Image";
-        o.onload = function () {
-            if (this.naturalWidth <= 120 && thumbIndex + 1 < thumbSizes.length) {
-                thumbIndex++;
-                this.src = "//i.ytimg.com/vi/" + videoId + "/" + thumbSizes[thumbIndex] + ".jpg";
-            }
-        };
-        o.onerror = function () {
-            if (thumbIndex + 1 < thumbSizes.length) {
-                thumbIndex++;
-                this.src = "//i.ytimg.com/vi/" + videoId + "/" + thumbSizes[thumbIndex] + ".jpg";
-            }
-        };
-        n.appendChild(o);
-        var s = document.createElement("div");
-        s.setAttribute("class", "play"),
-            n.appendChild(s),
-            n.onclick = function () {
-                labnolIframe(this)
-            }
-            ,
-            e[t].appendChild(n)
-    }
+    document.querySelectorAll(".youtube-player[data-id]").forEach(function (player) {
+        var button = player.querySelector(".youtube-player-button") || createYouTubeButton(player);
+        button.addEventListener("click", function () { playYouTubeVideo(player); });
+    });
 }
 
 window.addEventListener('DOMContentLoaded', () => {

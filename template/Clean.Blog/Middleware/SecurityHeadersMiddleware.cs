@@ -24,7 +24,7 @@ public class SecurityHeadersMiddleware
         "frame-ancestors 'self'; " +
         "base-uri 'self'; " +
         "form-action 'self'; " +
-        "frame-src https://www.youtube.com;";
+        "frame-src https://www.youtube-nocookie.com https://www.youtube.com;";
 
     public SecurityHeadersMiddleware(RequestDelegate next, IConfiguration configuration)
     {
