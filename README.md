@@ -92,7 +92,7 @@ dotnet run --project "MyProject.Blog"
 # The site should now be running and visible on the front end
 ```
 
-> **✨ Note**: As of version 8.0.0, the template now supports periods in project names (e.g., `Company.Website`).
+> **✨ Note**: The template supports periods in project names (e.g., `Company.Website`).
 
 ### Upgrading from Clean 8.x
 

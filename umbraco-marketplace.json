@@ -70,6 +70,7 @@
       "GroupTitle": "Clean Starter Kit Packages"
     }
   ],
+  "PackagesByAuthor": ["CleanBean", "Umbraco.Community.Templates.CleanBean"],
   "LookingForContributors": true,
   "LookingForMaintainer": false
 }
