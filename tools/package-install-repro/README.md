@@ -15,8 +15,8 @@ Needs Git Bash, Node.js, the .NET SDK, and the `Umbraco.Templates` version that 
 | `timeline.mjs <log> [from] [to]` | Prints an Umbraco JSON log as a timeline (time, thread, level, logger, message) |
 
 ```bash
-# From the repo root, after CreateNuGetPackages.ps1 -Version 19.0.0-rc02
-tools/package-install-repro/setup.sh /path/outside/the/repo/repro 19.0.0-rc02
+# From the repo root, after CreateNuGetPackages.ps1 -Version 19.0.0
+tools/package-install-repro/setup.sh /path/outside/the/repo/repro 19.0.0
 cd /path/outside/the/repo/repro
 ./install-loop.sh 30 nostop
 node timeline.mjs runs/run1.json | grep -E "Rebuilding all|will be published|Unattended upgrade"

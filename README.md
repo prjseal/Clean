@@ -51,7 +51,7 @@ dotnet new umbraco --force -n "MyProject" --friendly-name "Administrator" --emai
 dotnet sln add "MyProject"
 
 # Add Clean package
-dotnet add "MyProject" package Clean --version 19.0.0-rc02
+dotnet add "MyProject" package Clean --version 19.0.0
 
 # Run the project
 dotnet run --project "MyProject"
@@ -69,14 +69,14 @@ dotnet run --project "MyProject"
 
 ```powershell
 dotnet remove "MyProject" package Clean
-dotnet add "MyProject" package Clean.Core --version 19.0.0-rc02
+dotnet add "MyProject" package Clean.Core --version 19.0.0
 ```
 
 ### dotnet Template Method
 
 ```powershell
 # Install the Clean Starter Kit template
-dotnet new install Umbraco.Community.Templates.Clean::19.0.0-rc02 --force
+dotnet new install Umbraco.Community.Templates.Clean::19.0.0 --force
 
 # Create a new project using the template
 dotnet new umbraco-starter-clean -n MyProject
@@ -92,7 +92,7 @@ dotnet run --project "MyProject.Blog"
 # The site should now be running and visible on the front end
 ```
 
-> **✨ Note**: As of version 8.0.0, the template now supports periods in project names (e.g., `Company.Website`).
+> **✨ Note**: The template supports periods in project names (e.g., `Company.Website`).
 
 ### Upgrading from Clean 8.x
 
@@ -123,7 +123,7 @@ If you need to use Clean with Umbraco 17 (LTS), use the latest `7.x` release. Th
 
 ```powershell
 # Ensure we have the version specific Umbraco templates
-dotnet new install Umbraco.Templates::13.14.0 --force
+dotnet new install Umbraco.Templates::13.16.6 --force
 
 # Create solution/project
 dotnet new sln --name "MySolution"

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyVersion>19.0.0</AssemblyVersion>
     <FileVersion>19.0.0.0</FileVersion>
-    <Version>19.0.0-rc02</Version>
+    <Version>19.0.0</Version>
     <InformationalVersion>19.0.0</InformationalVersion>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -13,7 +13,7 @@
     <PackageId>Clean.Headless</PackageId>
     <Title>Clean.Headless</Title>
     <Description>Headless Extension for the Clean Starter Kit for Umbraco</Description>
-    <PackageTags>umbraco plugin package starter kit Clean core library headless</PackageTags>
+    <PackageTags>umbraco plugin package starter kit Clean headless</PackageTags>
     <PackageProjectUrl>https://github.com/prjseal/Clean</PackageProjectUrl>
     <PackageIcon>logo.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>

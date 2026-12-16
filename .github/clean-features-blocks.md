@@ -62,7 +62,9 @@ A YouTube video. Editors paste the normal YouTube URL, in any of these forms:
 - `https://youtube.com/watch?v=<id>`
 - `https://youtu.be/<id>`
 
-The page first shows only the video's thumbnail with a play button. The YouTube player is loaded when the visitor clicks it, so a page with many videos stays fast and does not load YouTube's scripts until they are needed. The caption is optional. A URL that is not a YouTube video renders nothing.
+The page first shows only the video's thumbnail, as a play button that works with the mouse and the keyboard. The YouTube player (from `youtube-nocookie.com`) is loaded when the visitor presses it, so a page with many videos stays fast and does not load YouTube's scripts until they are needed. The caption is optional. When there is one, it also names the play button and the player for screen readers. A URL that is not a YouTube video renders nothing.
+
+The server picks the largest thumbnail YouTube has for the video, so the browser loads one image and lazy-loads it: `maxresdefault` (1280 x 720) for videos uploaded in HD, then `sddefault` (640 x 480), then `hqdefault` (480 x 360), which every video has. `IYouTubeThumbnailService` in `Clean.Core` checks with HEAD requests to `i.ytimg.com` the first time a video is shown, and keeps the answer in Umbraco's runtime cache for a week. If YouTube cannot be reached within 3 seconds, the page uses `hqdefault` and asks again 30 minutes later.
 
 ![The Video block on the website](images/frontend/blocks/video.png)
 

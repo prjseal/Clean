@@ -4,13 +4,13 @@
 #
 # Usage (Git Bash): tools/package-install-repro/setup.sh <work dir> [Clean version]
 #   <work dir>       a folder outside the repo, e.g. the session scratchpad. ReproSite is created in it.
-#   [Clean version]  defaults to 19.0.0-rc02. Build it first with CreateNuGetPackages.ps1.
+#   [Clean version]  defaults to 19.0.0. Build it first with CreateNuGetPackages.ps1.
 #
 # Needs the Umbraco.Templates version that matches Clean (dotnet new install Umbraco.Templates@<v>).
 set -euo pipefail
 
 WORK="${1:?Usage: setup.sh <work dir> [Clean version]}"
-VERSION="${2:-19.0.0-rc02}"
+VERSION="${2:-19.0.0}"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 FEED="$REPO/.artifacts/nuget"
 

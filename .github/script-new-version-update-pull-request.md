@@ -27,7 +27,7 @@ Automates PR creation for version bumps in .csproj and README files, ensuring ma
 ## What It Does
 
 1. **Configures Git** - Sets github-actions[bot] as committer
-2. **Checks for Changes** - Exits if no changes to commit
+2. **Checks for Changes** - Exits if no `.csproj` file, `README.md` or marketplace readme changed (other files the package build changes are ignored)
 3. **Creates Branch** - `release/update-versions-{version}`
 4. **Stages Files** - All .csproj and README files
 5. **Commits** - With `[skip ci]` flag

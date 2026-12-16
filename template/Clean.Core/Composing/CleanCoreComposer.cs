@@ -21,6 +21,10 @@ public class CleanCoreComposer : IComposer
     {
         builder.Services.AddScoped<ISiteSearchService, SiteSearchService>();
 
+        // Picks the largest YouTube thumbnail a video has, for the Video Row block
+        builder.Services.AddHttpClient(YouTubeThumbnailService.HttpClientName, client => client.Timeout = YouTubeThumbnailService.RequestTimeout);
+        builder.Services.AddSingleton<IYouTubeThumbnailService, YouTubeThumbnailService>();
+
         // Index the text of Library blocks on the pages that use them, so the site search finds a
         // page by the text of a reusable block. Umbraco leaves this off by default. A site that sets
         // Umbraco:CMS:Indexing:IndexExternalBlockElements itself keeps its own value.

@@ -42,8 +42,9 @@ git config user.email "github-actions[bot]@users.noreply.github.com"
 Write-Host "Fetching main branch..." -ForegroundColor Yellow
 git fetch origin main
 
-# Check if there are any changes to commit
-$gitStatus = git status --porcelain
+# Check for changes in the files this script commits. Running Clean.Blog to build the
+# package can change other files, which are not part of the version update.
+$gitStatus = git status --porcelain -- "*.csproj" "README.md" "umbraco-marketplace-readme.md" "umbraco-marketplace-readme-clean.md"
 if ([string]::IsNullOrWhiteSpace($gitStatus)) {
     Write-Host "No changes to commit - versions are already up to date" -ForegroundColor Yellow
     exit 0
@@ -51,7 +52,7 @@ if ([string]::IsNullOrWhiteSpace($gitStatus)) {
 
 # Show what files will be committed
 Write-Host "`nModified files:" -ForegroundColor Cyan
-git status --short
+$gitStatus
 
 # Create a new branch for the version update
 $branchName = "release/update-versions-$Version"

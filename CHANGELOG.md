@@ -2,16 +2,25 @@
 
 ## [Unreleased]
 
-## [19.0.0] - 2026-12-13
+## [19.0.0] - 2026-12-16
 
-The first full release of Clean for Umbraco 19. It follows the 19.0.0 release candidates below.
+The first full release of Clean for Umbraco 19. Clean 19 runs on Umbraco 19.0.0 and needs the .NET 11 SDK. It follows the 19.0.0 release candidates below.
+
+From version 19, the Clean major version matches the Umbraco major version. Clean 8 (Umbraco 18) continues on the `dev/v8` branch.
 
 ### Changed
 - Updated to the Umbraco 19.0.0 release and uSync 19.0.1. The Models Builder models were regenerated, which only changed their version stamps.
 - `Clean.Headless` pins `System.Security.Cryptography.Xml` 11.0.1 (was 11.0.0).
+- Front-end libraries: Bootstrap JS 5.3.9 (was 5.3.2), highlight.js 11.13.0 (was 11.8.0), and the Lora and Open Sans fonts 5.3.1 (were 5.2.8 and 5.2.7). The CDN links have new Subresource Integrity hashes.
+- Video Row: the server picks the largest thumbnail YouTube has for the video (`maxresdefault`, `sddefault` or `hqdefault`) and renders it in the page, so the browser loads one lazy-loaded image instead of trying each size in turn. The check is a HEAD request to `i.ytimg.com`, cached for a week, through the new `IYouTubeThumbnailService` in `Clean.Core`.
+- Video Row: the player loads from `www.youtube-nocookie.com`. `Clean.Blog`'s default Content Security Policy allows it in `frame-src`. **If your site sets its own policy, add `https://www.youtube-nocookie.com` to `frame-src`**, or videos will not play.
+- Sample content: a new blog post, **Introducing the Clean Bean starter kit**, announces the Clean Bean starter kit, with a new storefront photo in Sample Images. The **YouTube Tutorials** post now features the Umbraco 19 tutorial series and its first episode, dated 16 December 2026.
+
+### Fixed
+- Video Row: the thumbnail is a button, so the video can be played with the keyboard, and it shows a focus ring. The button and the player are named after the caption for screen readers. Sites whose views are older than this release keep working: `scripts.js` builds the button for the old markup.
 
 ### Security
-- `Clean`, `Clean.Core`, `Clean.Headless` and `Clean.Models` pin `Microsoft.Bcl.Cryptography` 11.0.1. Umbraco 19.0.0 brings in 10.0.2, which has a known high severity vulnerability (GHSA-jhxf-6qff-p2jg). Remove the pin once Umbraco references a fixed version.
+- `Clean`, `Clean.Core`, `Clean.Headless` and `Clean.Models` pin `Microsoft.Bcl.Cryptography` 11.0.1. Umbraco 19.0.0 brings in 10.0.2, which has a known high severity vulnerability ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)). Remove the pin once Umbraco references a fixed version.
 
 ## [19.0.0-rc04] - 2026-11-24
 
