@@ -32,7 +32,7 @@ root, and send their output to a file in the scratchpad: they print a lot and ta
    `clean.headless/<version>`.
 2. **Build the packages:**
    `.github/workflows/powershell/CreateNuGetPackages.ps1 -Version <version>` (for example
-   `19.0.0-rc02`). It runs Clean.Blog to export the package and writes the `.nupkg` files to
+   `19.0.0`). It runs Clean.Blog to export the package and writes the `.nupkg` files to
    `.artifacts/nuget`. Two things to expect:
    - It generates `template/Clean/Migrations/package.zip` from the local Clean.Blog database before
      packing Clean. Git ignores the file (it is not committed), so it never shows as a change. Without
@@ -61,7 +61,7 @@ has the scripts for that (Git Bash, plus Node.js); see its `README.md`. In short
 and 2 above:
 
 ```bash
-tools/package-install-repro/setup.sh <scratchpad>/repro 19.0.0-rc02
+tools/package-install-repro/setup.sh <scratchpad>/repro 19.0.0
 cd <scratchpad>/repro && ./install-loop.sh 30 nostop
 node timeline.mjs runs/run5.json | grep -E "Rebuilding all|Unattended upgrade"
 ```
