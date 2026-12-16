@@ -2,9 +2,11 @@
 
 ## [Unreleased]
 
-## [19.0.0] - 2026-12-13
+## [19.0.0] - 2026-12-16
 
-The first full release of Clean for Umbraco 19. It follows the 19.0.0 release candidates below.
+The first full release of Clean for Umbraco 19. Clean 19 runs on Umbraco 19.0.0 and needs the .NET 11 SDK. It follows the 19.0.0 release candidates below.
+
+From version 19, the Clean major version matches the Umbraco major version. Clean 8 (Umbraco 18) continues on the `dev/v8` branch.
 
 ### Changed
 - Updated to the Umbraco 19.0.0 release and uSync 19.0.1. The Models Builder models were regenerated, which only changed their version stamps.
@@ -18,7 +20,7 @@ The first full release of Clean for Umbraco 19. It follows the 19.0.0 release ca
 - Video Row: the thumbnail is a button, so the video can be played with the keyboard, and it shows a focus ring. The button and the player are named after the caption for screen readers. Sites whose views are older than this release keep working: `scripts.js` builds the button for the old markup.
 
 ### Security
-- `Clean`, `Clean.Core`, `Clean.Headless` and `Clean.Models` pin `Microsoft.Bcl.Cryptography` 11.0.1. Umbraco 19.0.0 brings in 10.0.2, which has a known high severity vulnerability (GHSA-jhxf-6qff-p2jg). Remove the pin once Umbraco references a fixed version.
+- `Clean`, `Clean.Core`, `Clean.Headless` and `Clean.Models` pin `Microsoft.Bcl.Cryptography` 11.0.1. Umbraco 19.0.0 brings in 10.0.2, which has a known high severity vulnerability ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)). Remove the pin once Umbraco references a fixed version.
 
 ## [19.0.0-rc04] - 2026-11-24
 
