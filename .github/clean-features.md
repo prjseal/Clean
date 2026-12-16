@@ -66,6 +66,7 @@ Home                      (Home)
 ├── Features              (Content)
 ├── About                 (Content)
 ├── Blog                  (Article List)
+│   ├── Introducing the Clean Bean starter kit (Article)
 │   ├── Codegarden 2026   (Article)
 │   ├── YouTube Tutorials (Article)
 │   ├── Podcasts and Videos

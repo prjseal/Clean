@@ -49,7 +49,7 @@ root, and send their output to a file in the scratchpad: they print a lot and ta
 4. **Check the result, not just the exit code.** For the package test, the site's Umbraco log
    (`test-installation/TestProject/umbraco/Logs/UmbracoTraceLog*.json`) should have
    "Result of publishing element" `Success` for each Library element and `SuccessPublish` for each
-   page (8 and 17 for Clean 19), and no `"@l":"Error"` entries. Look at a few screenshots, e.g.
+   page (8 and 18 for Clean 19), and no `"@l":"Error"` entries. Look at a few screenshots, e.g.
    `screenshots/*codegarden-2026*.png` shows the categories and the reusable block.
 5. **Delete `test-installation/` and `test-template-TestTemplateProject/`** when done
    (`test-installation/` alone is about 500 MB).
